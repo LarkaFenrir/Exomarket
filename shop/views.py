@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from .models import Items, Users
+from .models import Items
 
 # Create your views here.
 
@@ -14,7 +14,4 @@ def item_detail(request, id=None):
     pass
 
 def shopping_cart(request):
-    pass
-
-def user_profile(request):
     pass

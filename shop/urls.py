@@ -16,7 +16,7 @@ Including another URLconf
 """
 
 from django.urls import path
-from .views import home, items, item_detail, shopping_cart, user_profile
+from .views import home, items, item_detail, shopping_cart
 
 app_name = 'shop'
 urlpatterns = [
@@ -24,5 +24,5 @@ urlpatterns = [
     path('items/', items, name='items'),
     path('item_detail/<int:id>', item_detail, name='item-detail'),
     path('shopping_cart/', shopping_cart, name='shopping-cart'),
-    path('user_profile/', user_profile, name='user-profile'),
+    
 ]

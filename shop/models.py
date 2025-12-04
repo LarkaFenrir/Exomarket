@@ -4,7 +4,3 @@ from django.db import models
 
 class Items(models.Model):
     pass
-
-
-class Users(models.Model):
-    pass
