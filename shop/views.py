@@ -8,10 +8,10 @@ def home(request):
     return HttpResponse('Welcome to the ExoMarket!')
 
 def items(request):
-    pass
+    return HttpResponse('This is the items view')
 
 def item_detail(request, id=None):
-    pass
+    return HttpResponse('This is the item_detail view')
 
 def shopping_cart(request):
-    pass
+    return HttpResponse('This is the shopping cart view')
