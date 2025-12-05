@@ -1,0 +1,33 @@
+.title_home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+}
+
+#title_logo {
+    width: 80px;
+    height: auto;
+    margin-bottom: -85px;
+}
+
+#title {
+  font-family: "AvenueDeMadison", sans-serif;
+  color: black;
+  text-align: center;
+  font-size: 100px;
+}
+
+#description {
+    font-family: "AvenueDeMadison", sans-serif;
+    color: black;
+    text-align: center;
+    font-size: 40px;
+    margin-top: -80px;
+    margin-bottom: 70px;
+}
+
+body {
+    background-color: pink;
+    text-align: center;
+}

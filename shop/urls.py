@@ -16,6 +16,8 @@ Including another URLconf
 """
 
 from django.urls import path
+from django.conf.urls.static import static
+from django.conf import settings
 from .views import home, items, item_detail, shopping_cart
 
 app_name = 'shop'
@@ -24,5 +26,4 @@ urlpatterns = [
     path('items/', items, name='items'),
     path('item_detail/<int:id>', item_detail, name='item-detail'),
     path('shopping_cart/', shopping_cart, name='shopping-cart'),
-    
-]
+]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

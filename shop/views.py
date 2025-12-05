@@ -5,7 +5,7 @@ from .models import Items
 # Create your views here.
 
 def home(request):
-    return HttpResponse('Welcome to the ExoMarket!')
+    return render(request, 'shop/home.html')
 
 def items(request):
     return HttpResponse('This is the items view')
