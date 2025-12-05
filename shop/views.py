@@ -8,7 +8,9 @@ def home(request):
     return render(request, 'shop/home.html')
 
 def items(request):
-    return HttpResponse('This is the items view')
+    items = Items.objects.all()
+    names = [item.name for item in items]
+    return render(request, 'shop/items.html', {'items': items})
 
 def item_detail(request, id=None):
     return HttpResponse('This is the item_detail view')
