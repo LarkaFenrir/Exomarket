@@ -7,6 +7,12 @@ from .models import Items
 def home(request):
     return render(request, 'shop/home.html')
 
+def create_item(request):
+    return HttpResponse('This is the create_item view')
+
+def update_item(request):
+    return HttpResponse('This is the update_item view')
+
 def items(request):
     items = Items.objects.all()
     return render(request, 'shop/items.html', {'items': items})

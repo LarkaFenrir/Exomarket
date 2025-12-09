@@ -18,11 +18,13 @@ Including another URLconf
 from django.urls import path
 from django.conf.urls.static import static
 from django.conf import settings
-from .views import home, items, item_detail, shopping_cart
+from .views import home, create_item, update_item, items, item_detail, shopping_cart
 
 app_name = 'shop'
 urlpatterns = [
     path('', home, name='home'),
+    path('create_item/', create_item, name='create-item'),
+    path('update_item/', update_item, name='update-item'),
     path('items/', items, name='items'),
     path('item_detail/<int:id>', item_detail, name='item-detail'),
     path('shopping_cart/', shopping_cart, name='shopping-cart'),
