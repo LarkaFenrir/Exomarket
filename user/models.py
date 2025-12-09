@@ -4,7 +4,7 @@ from django.db.models import UniqueConstraint
 
 # Create your models here.
 
-class Users(models.Model):
+class User(models.Model):
     first_name = models.CharField(max_length=255, help_text='Your first name')
     last_name = models.CharField(max_length=255, help_text='Your last name')
     username = models.CharField(
@@ -12,10 +12,12 @@ class Users(models.Model):
     )
     email = models.EmailField(max_length=255, help_text='Your email')
     password = models.CharField(max_length=255, help_text='Your password')
+    age = models.IntegerField(help_text='Your age')
+
     # see how to implement phone number
 
     class Meta:
-        db_table = 'users'
+        db_table = 'user'
         constraints = [
             # add phone number when I know the model
             UniqueConstraint(
@@ -23,13 +25,3 @@ class Users(models.Model):
                 name='unique_email'
                 ),
         ]
-
-    # redundant since the fields are by default NOT NULL but it display a msg
-    def clean(self):
-        if (
-            not self.first_name or
-            not self.last_name or
-            not self.email or
-            not self.password
-        ):
-            raise ValidationError('You must fill all the fields.')

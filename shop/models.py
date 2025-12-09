@@ -1,48 +1,51 @@
 from django.db import models
 from django.core.exceptions import ValidationError
 from django.db.models import UniqueConstraint
+from user.models import User
 
 # Create your models here.
 
-class Items(models.Model):
-    STATES = (
-        ('New', 'New'),
-        ('Like New', 'Like New'),
-        ('Refurbished', 'Refurbished'),
-        ('Used', 'Used'),
-    )
+class Item(models.Model):
     name = models.CharField(max_length=255, help_text='The name of the object')
-    brand = models.CharField(
-        max_length=255, help_text='The name of the brand'
-        )
-    code = models.CharField(
-        max_length=10, help_text='The unique code of the object'
-        )
-    stock = models.PositiveIntegerField(help_text='How many items are in stock')
-    state = models.CharField(
-        max_length=255, choices=STATES, help_text='State of the object'
-        )
-    availability = models.BooleanField()
-    info = models.CharField(max_length=500, help_text='Info of the object')
+    description = models.CharField(
+        max_length=500,
+        help_text='Description of the object'
+    )
+    price = models.FloatField(help_text='The price of the object')
+    # rember to use this in templates
+    # {{ value|floatformat:2 }}
+    image = models.ImageField(help_text='The image of the object')
+    # remember to set max width and height for the image
+    category = models.CharField(
+        max_length=255,
+        help_text='The category of the item'
+    )
+    seller = models.ForeignKey(User, on_delete=models.CASCADE)
+    available = models.BooleanField(default=True)
+
+
+class Cart(models.Model):
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        primary_key=True,
+    )
+    items = models.ManyToManyField(Item)
+
+    def total_price(self):
+        return sum(item.price for item in self.items.all())
 
     class Meta:
-        db_table = 'items'
-        constraints = [
-        UniqueConstraint(
-            fields=['code'],
-            name='unique_code'
-            ),
-        ]
-    
-    # redundant since the fields are by default NOT NULL but it display a msg
-    def clean(self):
-        if (
-            not self.name or
-            not self.brand or
-            not self.code or
-            not self.stock or
-            not self.state or
-            not self.availability or
-            not self.info
-        ):
-            raise ValidationError('You must fill all the fields.')
+        ordering = ['user']
+
+class Transaction(models.Model):
+    STATES = (
+        ('Completed', 'Completed'),
+        ('In progress', 'In progress'),
+        ('Not completed', 'Not completed')
+    )
+    buyer = models.ForeignKey(User, on_delete=models.CASCADE)
+    seller = models.ForeignKey(User, on_delete=models.CASCADE)
+    item = models.ForeignKey(Item, on_delete=models.CASCADE)
+    transaction_date = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=255, choices=STATES)

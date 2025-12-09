@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from .models import Items
+from .models import Item
 
 # Create your views here.
 
@@ -14,7 +14,7 @@ def update_item(request):
     return HttpResponse('This is the update_item view')
 
 def items(request):
-    items = Items.objects.all()
+    items = Item.objects.all()
     return render(request, 'shop/items.html', {'items': items})
 
 def item_detail(request, id=None):

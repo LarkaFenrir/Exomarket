@@ -18,7 +18,7 @@ Including another URLconf
 from django.urls import path
 from .views import home, login, sign_up, user_profile
 
-app_name = 'users'
+app_name = 'user'
 urlpatterns = [
     path('', home, name='home'),
     path('login/', login, name='login'),
