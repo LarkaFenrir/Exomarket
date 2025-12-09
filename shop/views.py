@@ -9,7 +9,6 @@ def home(request):
 
 def items(request):
     items = Items.objects.all()
-    names = [item.name for item in items]
     return render(request, 'shop/items.html', {'items': items})
 
 def item_detail(request, id=None):
