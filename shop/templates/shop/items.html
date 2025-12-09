@@ -1,26 +1,17 @@
+{% extends 'shop/default_template.html' %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'shop/shop.css' %}">
-    <link rel="icon" href="{% static 'shop/flamingo.svg' %}">
-    <title>Exomarket - Items</title>
-</head>
-<header>
-    <div class="title_home">
-        <img id="title_logo" src="{% static 'shop/flamingo.svg' %}" width="95px" alt="image of a flamingo">
-        <h1 id="title">Inventory</h1>
-        <h2 id="description">Check out all our cool items!</h2>
-    </div>
-</header>
-<body>
-    <ul>
-        {% for item in items %}
-        <li>{{ item.name }}</li>
-        {% endfor %}
-    </ul>
-</body>
-</html>
+
+{% block tab %}Exomarket - Items{% endblock %}
+
+{% block title %}Inventory{% endblock %}
+
+{% block subtitle %}Check out all our cool items!{% endblock %}
+
+{% block content %}
+<ul>
+    {% for item in items %}
+    <li>{{ item.name }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
