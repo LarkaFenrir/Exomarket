@@ -42,8 +42,16 @@ class Transaction(models.Model):
         ('In progress', 'In progress'),
         ('Not completed', 'Not completed')
     )
-    buyer = models.ForeignKey(User, on_delete=models.CASCADE)
-    seller = models.ForeignKey(User, on_delete=models.CASCADE)
+    buyer = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='buyer'
+    )
+    seller = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='seller'
+    )
     item = models.ForeignKey(Item, on_delete=models.CASCADE)
     transaction_date = models.DateTimeField(auto_now_add=True)
     status = models.CharField(max_length=255, choices=STATES)
