@@ -1,6 +1,4 @@
 from django.db import models
-from django.core.exceptions import ValidationError
-from django.db.models import UniqueConstraint
 from user.models import User
 
 # Create your models here.
