@@ -1,17 +1,11 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from .models import Item
+from forms.models import Item
 
 # Create your views here.
 
 def home(request):
     return render(request, 'shop/home.html')
-
-def create_item(request):
-    return HttpResponse('This is the create_item view')
-
-def update_item(request):
-    return HttpResponse('This is the update_item view')
 
 def items(request):
     items = Item.objects.all()
