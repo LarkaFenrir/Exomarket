@@ -12,7 +12,10 @@ class Item(models.Model):
     price = models.FloatField(help_text='The price of the object')
     # rember to use this in templates
     # {{ value|floatformat:2 }}
-    image = models.ImageField(help_text='The image of the object')
+    image = models.ImageField(
+        upload_to='images/',
+        help_text='The image of the object'
+    )
     # remember to set max width and height for the image
     category = models.CharField(
         max_length=255,

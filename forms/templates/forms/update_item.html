@@ -1,0 +1,16 @@
+{% extends 'shop/default_template.html' %}
+{% load static %}
+
+{% block tab %}Exomarket - Update Item{% endblock %}
+
+{% block title %}Update Item{% endblock %}
+
+{% block subtitle %}Update the Info for {{ item.name }}{% endblock %}
+
+{% block content %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save changes</button>
+</form>
+{% endblock %}
