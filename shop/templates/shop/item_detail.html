@@ -1,0 +1,18 @@
+{% extends 'shop/default_template.html' %}
+{% load static %}
+
+{% block tab %}Exomarket - Item details{% endblock %}
+
+{% block title %}Item Details{% endblock %}
+
+{% block subtitle %}Info for the item {{ item.name }}{% endblock %}
+
+{% block content %}
+<p>Name: {{ item.name }}</p>
+<p>Description: {{ item.description }}</p>
+<p>Price: {{ item.price }}</p>
+<p>Image: {{ item.image }}</p>
+<p>Category: {{ item.category }}</p>
+<p>Seller: {{ item.seller }}</p>
+<p>Available: {{ item.available }}</p>
+{% endblock %}
