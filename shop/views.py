@@ -41,4 +41,11 @@ def update_item(request, item_id=None):
     else:
         form = ProductForm(instance=item)
         return render(request, 'shop/update_item.html', {'form': form, 'item': item})
-
+    
+def delete_item(request, item_id=None):
+    if item_id == None:
+        return render(request, 'shop/delete_item_no_id.html')
+    item = get_object_or_404(Item, id=item_id)
+    item_name = item.name
+    item.delete()
+    return render(request, 'shop/delete_item.html', {'name': item_name})

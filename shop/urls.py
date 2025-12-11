@@ -24,6 +24,7 @@ from .views import (
     item_detail,
     create_item,
     update_item,
+    delete_item,
     shopping_cart
 )
 
@@ -35,5 +36,7 @@ urlpatterns = [
     path('item_detail/', item_detail, name='item-detail'),
     path('create_item/', create_item, name='create-item'),
     path('update_item/<int:item_id>', update_item, name='update-item'),
+    path('delete_item/<int:item_id>', delete_item, name='delete-item'),
+    path('delete_item/', delete_item, name='delete-item'),
     path('shopping_cart/', shopping_cart, name='shopping-cart'),
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
