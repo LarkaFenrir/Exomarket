@@ -8,7 +8,7 @@ def home(request):
     return HttpResponse('Welcome to the customer area!\nPlease register or login')
 
 def login(request):
-    return HttpResponse('This is the login view')
+    return render(request, 'user/login.html')
 
 def sign_up(request):
     return HttpResponse('This is the sign up view')
