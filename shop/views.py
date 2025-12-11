@@ -18,12 +18,14 @@ def item_detail(request, item_id=None):
     return render(request, 'shop/item_detail.html', context={'item': item})
 
 def shopping_cart(request):
-    return HttpResponse('This is the shopping cart view')
+    return render(request, 'shop/shopping_cart.html')
 
 def create_item(request):
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES)
         if form.is_valid():
+            form.save(commit=False)
+            form.seller = request.user
             form.save()
             return HttpResponse(f'Product successfully created!')
         return HttpResponse('Invalid data. Please, correct the product info.')

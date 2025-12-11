@@ -21,7 +21,7 @@ class Item(models.Model):
         max_length=255,
         help_text='The category of the item'
     )
-    seller = models.ForeignKey(User, on_delete=models.CASCADE)
+    seller = models.ForeignKey(User, on_delete=models.CASCADE,)
     available = models.BooleanField(default=True)
 
     def delete(self, *args, **kwargs):
