@@ -9,14 +9,18 @@ from .forms import ProductForm
 def home(request):
     return render(request, 'shop/home.html')
 
+# it will probably be splitted when I add "catalogue" and "my shop" to the nav
 def items(request):
-    items = Item.objects.all()
+    if request.user.is_authenticated:
+        items = Item.objects.filter(seller=request.user)
+    else:
+        items = Item.objects.all()
     return render(request, 'shop/items.html', {'items': items})
 
 def item_detail(request, item_id=None):
     # todo: read the linked resources to proper render the image
     item = get_object_or_404(Item, id=item_id)
-    return render(request, 'shop/item_detail.html', context={'item': item})
+    return render(request, 'shop/item_detail.html', {'item': item})
 
 def shopping_cart(request):
     return render(request, 'shop/shopping_cart.html')
