@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
 from .models import Item
 from .forms import ProductForm
+# from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -20,6 +21,8 @@ def item_detail(request, item_id=None):
 def shopping_cart(request):
     return render(request, 'shop/shopping_cart.html')
 
+# when I will have the login form:
+# @login_required(login_url="shop/login.html")
 def create_item(request):
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES)
