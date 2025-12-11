@@ -16,6 +16,13 @@
 <p>Seller: {{ item.seller }}</p>
 <p>Available: {{ item.available }}</p>
 {% if request.user == item.seller %}
-<a href="{% url 'shop:update-item' item.id%}">Update</a>
+<form action="{% url 'shop:update-item' item.id%}">
+    <input type="submit" value="Update item">
+</form>
+<form action="{% url 'shop:delete-item' item.id%}">
+    <input type="submit" value="Delete item">
+</form>
+{% else %}
+<button>Add to your cart</button>
 {% endif %}
 {% endblock %}
