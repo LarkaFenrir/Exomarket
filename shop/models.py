@@ -24,6 +24,11 @@ class Item(models.Model):
     seller = models.ForeignKey(User, on_delete=models.CASCADE)
     available = models.BooleanField(default=True)
 
+    def delete(self, *args, **kwargs):
+        if self.image:
+            self.image.delete(save=False)
+        super().delete(*args, **kwargs)
+
 
 class Cart(models.Model):
     user = models.OneToOneField(

@@ -11,6 +11,5 @@ class ProductForm(forms.ModelForm):
             'price',
             'image',
             'category',
-            'seller',
             'available'
         ]
