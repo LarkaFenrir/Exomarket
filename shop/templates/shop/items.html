@@ -12,6 +12,16 @@
 <ul>
     {% for item in items %}
     <li>{{ item.name }}</li>
+    {% if request.user == item.seller %}
+        <form action="{% url 'shop:update-item' item.id%}">
+            <input type="submit" value="Update item">
+        </form>
+        <form action="{% url 'shop:delete-item' item.id%}">
+            <input type="submit" value="Delete item">
+        </form>
+    {% else %}
+        <button>Add to your cart</button>
+    {% endif %}
     {% endfor %}
 </ul>
 {% endblock %}
