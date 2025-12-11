@@ -15,4 +15,7 @@
 <p>Category: {{ item.category }}</p>
 <p>Seller: {{ item.seller }}</p>
 <p>Available: {{ item.available }}</p>
+{% if request.user == item.seller %}
+<a href="{% url 'shop:update-item' item.id%}">Update</a>
+{% endif %}
 {% endblock %}

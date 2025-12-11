@@ -24,9 +24,9 @@ def create_item(request):
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save(commit=False)
-            form.seller = request.user
-            form.save()
+            item = form.save(commit=False)
+            item.seller = request.user
+            item.save()
             return HttpResponse(f'Product successfully created!')
         return HttpResponse('Invalid data. Please, correct the product info.')
     else:
@@ -35,6 +35,8 @@ def create_item(request):
     
 def update_item(request, item_id=None):
     item = get_object_or_404(Item, id=item_id)
+    if item.seller != request.user:
+        return HttpResponse("This is not your item")
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES, instance=item)
         if form.is_valid():
@@ -48,6 +50,8 @@ def delete_item(request, item_id=None):
     if item_id == None:
         return render(request, 'shop/delete_item_no_id.html')
     item = get_object_or_404(Item, id=item_id)
+    if item.seller != request.user:
+        return HttpResponse("This is not your item")
     item_name = item.name
     item.delete()
     return render(request, 'shop/delete_item.html', {'name': item_name})
