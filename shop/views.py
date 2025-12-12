@@ -38,7 +38,8 @@ def create_item(request):
     else:
         form = ProductForm()
         return render(request, 'shop/create_item.html', {'form': form})
-    
+
+@login_required(login_url='user:login')
 def update_item(request, item_id=None):
     item = get_object_or_404(Item, id=item_id)
     if item.seller != request.user:
