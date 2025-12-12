@@ -9,21 +9,19 @@
 {% block subtitle %}Check out all our cool items!{% endblock %}
 
 {% block content %}
-<ul>
-    {% for item in items %}
-        <li>{{ item.name }}</li>
-        <!-- {% if request.user == item.seller %}
-            <form action="{% url 'shop:update-item' item.id%}">
-                <input type="submit" value="Update item">
-            </form>
-            <form action="{% url 'shop:delete-item' item.id%}">
-                <input type="submit" value="Delete item">
-            </form>
-        {% else %} -->
-            <form action="{% url 'shop:add-item-to-shopping-cart' item.id%}">
-                <input type="submit" value="Add item to shopping cart">
-            </form>
-        {% endif %}
-    {% endfor %}
-</ul>
+{% for item in items %}
+<p>{{ item.name }}</p>
+    {% if request.user == item.seller %}
+        <form action="{% url 'shop:update-item' item.id%}">
+            <input type="submit" value="Update item">
+        </form>
+        <form action="{% url 'shop:delete-item' item.id%}">
+            <input type="submit" value="Delete item">
+        </form>
+    {% else %}
+        <form action="{% url 'shop:add-item-to-shopping-cart' item.id%}">
+            <input type="submit" value="Add item to shopping cart">
+        </form>
+    {% endif %}
+{% endfor %}
 {% endblock %}

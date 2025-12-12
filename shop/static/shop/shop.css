@@ -1,3 +1,5 @@
+/* header */
+
 .title_home {
     display: flex;
     flex-direction: column;
@@ -12,14 +14,12 @@
 }
 
 #title {
-  font-family: "AvenueDeMadison", sans-serif;
   color: black;
   text-align: center;
   font-size: 100px;
 }
 
 #description {
-    font-family: "AvenueDeMadison", sans-serif;
     color: black;
     text-align: center;
     font-size: 40px;
@@ -27,7 +27,50 @@
     margin-bottom: 70px;
 }
 
+/* navigation bar */
+
+.navigation_bar {
+    align-items: center;
+    color: white;
+    display: flex;
+    font-size: xx-large;
+    font-family: "Stonehenge", sans-serif;
+    gap: 10%;
+    justify-content: center;
+    width: auto;
+}
+
+.navigation-bar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.navigation-bar li {
+    display: flex;
+}
+
+.navigation-bar li a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: color 0.2s;
+}
+
+/* body and main */
+
 body {
     background-color: pink;
     text-align: center;
+}
+
+.main-section {
+    margin-top: 70px;
+    margin-bottom: 70px;
 }

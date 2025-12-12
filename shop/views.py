@@ -10,22 +10,22 @@ from django.contrib.auth.decorators import login_required
 def home(request):
     return render(request, 'shop/home.html')
 
-# it will be splitted when I add
-# catalogue: all the items in exomarket
-# and
-# my shop: the items the user is selling
 def items(request):
     if request.user.is_authenticated:
-        items = Item.objects.filter(seller=request.user)
+        items = Item.objects.exclude(seller=request.user)
     else:
         items = Item.objects.all()
-        return render(request, 'shop/items.html', {'items': items})
     return render(request, 'shop/items.html', {'items': items})
 
 def item_detail(request, item_id=None):
     # todo: read the linked resources to proper render the image
     item = get_object_or_404(Item, id=item_id)
     return render(request, 'shop/item_detail.html', {'item': item})
+
+@login_required(login_url='user:login')
+def my_shop(request):
+    items = Item.objects.filter(seller=request.user)
+    return render(request, 'shop/items.html', {'items': items})    
 
 @login_required(login_url='user:login')
 def create_item(request):
@@ -67,7 +67,7 @@ def delete_item(request, item_id=None):
 
 @login_required(login_url='user:login')
 def shopping_cart(request):
-    cart = Cart.objects.get(user=request.user)
+    cart, created = Cart.objects.get_or_create(user=request.user)
     items = cart.items.all()
     return render(request, 'shop/shopping_cart.html', {'items': items})
 

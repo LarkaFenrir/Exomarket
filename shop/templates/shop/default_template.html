@@ -16,8 +16,17 @@
             <h1 id="title">{% block title %}Page title{% endblock %}</h1>
             <h2 id="description">{% block subtitle %}Welcome to the Exomarket{% endblock %}</h2>
         </div>
+        <nav class="navigation-bar">
+            <ul>
+                <li><a href="{% url 'shop:home' %}">HOME</a></li>
+                <li><a href="{% url 'shop:items' %}">CATALOGUE</a></li>
+                <li><a href="{% url 'shop:my-shop' %}">MY SHOP</a></li>
+                <li><a href="{% url 'shop:shopping-cart' %}">MY CART</a></li>
+                <li><a>PROFILE</a></li>
+            </ul>
+        </nav>
     </header>
-    <main>
+    <main class="main-section">
         {% block content %}{% endblock %}
     </main>
     <footer>

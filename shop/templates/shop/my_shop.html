@@ -1,0 +1,27 @@
+{% extends 'shop/default_template.html' %}
+{% load static %}
+
+
+{% block tab %}Exomarket - My Shop{% endblock %}
+
+{% block title %}My Shop{% endblock %}
+
+{% block subtitle %}Manage Your Items{% endblock %}
+
+{% block content %}
+<form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create</button>
+</form>
+<hr>
+{% for item in items %}
+<p>{{ item.name }}</p>
+<form action="{% url 'shop:update-item' item.id%}">
+    <input type="submit" value="Update item">
+</form>
+<form action="{% url 'shop:delete-item' item.id%}">
+    <input type="submit" value="Delete item">
+</form>
+{% endfor %}
+{% endblock %}
