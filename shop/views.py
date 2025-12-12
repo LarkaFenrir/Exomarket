@@ -1,29 +1,31 @@
 from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
-from .models import Item
+from .models import Item, Cart
 from .forms import ProductForm
 from django.contrib.auth.decorators import login_required
+
 
 # Create your views here.
 
 def home(request):
     return render(request, 'shop/home.html')
 
-# it will probably be splitted when I add "catalogue" and "my shop" to the nav
+# it will be splitted when I add
+# catalogue: all the items in exomarket
+# and
+# my shop: the items the user is selling
 def items(request):
     if request.user.is_authenticated:
         items = Item.objects.filter(seller=request.user)
     else:
         items = Item.objects.all()
+        return render(request, 'shop/items.html', {'items': items})
     return render(request, 'shop/items.html', {'items': items})
 
 def item_detail(request, item_id=None):
     # todo: read the linked resources to proper render the image
     item = get_object_or_404(Item, id=item_id)
     return render(request, 'shop/item_detail.html', {'item': item})
-
-def shopping_cart(request):
-    return render(request, 'shop/shopping_cart.html')
 
 @login_required(login_url='user:login')
 def create_item(request):
@@ -62,3 +64,26 @@ def delete_item(request, item_id=None):
     item_name = item.name
     item.delete()
     return render(request, 'shop/delete_item.html', {'name': item_name})
+
+@login_required(login_url='user:login')
+def shopping_cart(request):
+    cart = Cart.objects.get(user=request.user)
+    items = cart.items.all()
+    return render(request, 'shop/shopping_cart.html', {'items': items})
+
+@login_required(login_url='user:login')
+def add_item_to_shopping_cart(request, item_id=None):
+    item = get_object_or_404(Item, id=item_id)
+    cart, created = Cart.objects.get_or_create(user=request.user)
+    cart.items.add(item)
+    return render(request, 'shop/add_item_to_shopping_cart.html', {'item':item})
+
+@login_required(login_url='user:login')
+def remove_item_from_shopping_cart(request, item_id=None):
+    item = get_object_or_404(Item, id=item_id)
+    cart = Cart.objects.get(user=request.user)
+    if item in cart.items.all():
+        cart.items.remove(item)
+        return HttpResponse("Item successfully removed from your cart")
+    else:
+        return render(request, 'shop/remove_item_to_shopping_cart.html', {'item': item})

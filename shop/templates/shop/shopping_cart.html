@@ -8,4 +8,11 @@
 {% block subtitle %}Here are all the items in your shopping cart{% endblock %}
 
 {% block content %}
+<ul>
+    {% for item in items %}
+    <li>{{ item.name }}</li>
+    <form action="{% url 'shop:remove-item-from-shopping-cart' item.id%}">
+        <input type="submit" value="Remove item">
+    {% endfor %}
+</ul>
 {% endblock %}

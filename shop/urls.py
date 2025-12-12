@@ -25,7 +25,9 @@ from .views import (
     create_item,
     update_item,
     delete_item,
-    shopping_cart
+    shopping_cart,
+    add_item_to_shopping_cart,
+    remove_item_from_shopping_cart
 )
 
 app_name = 'shop'
@@ -39,4 +41,6 @@ urlpatterns = [
     path('delete_item/<int:item_id>', delete_item, name='delete-item'),
     path('delete_item/', delete_item, name='delete-item'),
     path('shopping_cart/', shopping_cart, name='shopping-cart'),
+    path('add_item_to_shopping_cart/', add_item_to_shopping_cart, name='add-item-to-shopping-cart'),
+    path('remove_item_from_shopping_cart/', remove_item_from_shopping_cart, name='remove-item-from-shopping-cart'),
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
