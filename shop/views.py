@@ -25,7 +25,17 @@ def item_detail(request, item_id=None):
 @login_required(login_url='user:login')
 def my_shop(request):
     items = Item.objects.filter(seller=request.user)
-    return render(request, 'shop/items.html', {'items': items})    
+    if request.method == 'POST':
+        form = ProductForm(request.POST, request.FILES)
+        if form.is_valid():
+            item = form.save(commit=False)
+            item.seller = request.user
+            item.save()
+            return HttpResponse(f'Product successfully created!')
+        return HttpResponse('Invalid data. Please, correct the product info.')
+    else:
+        form = ProductForm()
+    return render(request, 'shop/my_shop.html', {'items': items, 'form': form})    
 
 @login_required(login_url='user:login')
 def create_item(request):
