@@ -1,0 +1,16 @@
+{% extends 'shop/default_template.html' %}
+{% load static %}
+
+{% block tab %}Exomarket - Register{% endblock %}
+
+{% block title %}Register{% endblock %}
+
+{% block subtitle %}Please, register to fully access the website{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Register</button>
+</form>
+{% endblock %}
