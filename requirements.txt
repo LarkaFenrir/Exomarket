@@ -8,7 +8,7 @@ bcc
 bcrypt
 beautifulsoup4
 blinker
-Brlapi
+# Brlapi
 Brotli
 certifi
 chardet
