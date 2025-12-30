@@ -13,7 +13,7 @@ Brotli
 certifi
 chardet
 click
-cloud-init
+# cloud-init
 colorama
 Columnar
 command-not-found
