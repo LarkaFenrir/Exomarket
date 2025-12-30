@@ -26,6 +26,8 @@ def item_detail(request, item_id=None):
 @login_required(login_url='user:login')
 def my_shop(request):
     items = Item.objects.filter(seller=request.user)
+    if not items:
+        messages.warning(request, 'No items in your shop.')
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES)
         if form.is_valid():
@@ -35,7 +37,7 @@ def my_shop(request):
             messages.success(request, 'Product successfully created!')
             return redirect('shop:my-shop')
         else:
-            messages.error('Invalid data. Please, correct the product info.')
+            messages.error(request, 'Invalid data. Please, correct the product info.')
     else:
         form = ProductForm()
     return render(request, 'shop/my_shop.html', {'items': items, 'form': form})    
@@ -87,6 +89,8 @@ def delete_item(request, item_id=None):
 def shopping_cart(request):
     cart, created = Cart.objects.get_or_create(user=request.user)
     items = cart.items.all()
+    if not items:
+        messages.warning(request, 'No items in your shopping cart.')
     return render(request, 'shop/shopping_cart.html', {'items': items})
 
 @login_required(login_url='user:login')
