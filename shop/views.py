@@ -1,8 +1,9 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse
 from .models import Item, Cart
 from .forms import ProductForm
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 
 
 # Create your views here.
@@ -31,8 +32,10 @@ def my_shop(request):
             item = form.save(commit=False)
             item.seller = request.user
             item.save()
-            return HttpResponse(f'Product successfully created!')
-        return HttpResponse('Invalid data. Please, correct the product info.')
+            messages.success(request, 'Product successfully created!')
+            return redirect('shop:my-shop')
+        else:
+            messages.error('Invalid data. Please, correct the product info.')
     else:
         form = ProductForm()
     return render(request, 'shop/my_shop.html', {'items': items, 'form': form})    
@@ -45,22 +48,26 @@ def create_item(request):
             item = form.save(commit=False)
             item.seller = request.user
             item.save()
-            return HttpResponse(f'Product successfully created!')
-        return HttpResponse('Invalid data. Please, correct the product info.')
+            messages.success(request, 'Product successfully created!')
+            return redirect('shop:my-shop')
+        else:
+            messages.error(request,'Invalid data. Please, correct the product info.')
     else:
         form = ProductForm()
-        return render(request, 'shop/create_item.html', {'form': form})
+    return render(request, 'shop/create_item.html', {'form': form})
 
 @login_required(login_url='user:login')
 def update_item(request, item_id=None):
     item = get_object_or_404(Item, id=item_id)
     if item.seller != request.user:
-        return HttpResponse("This is not your item")
+        messages.warning('This is not your item')
+        return redirect('shop:my-shop')
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES, instance=item)
         if form.is_valid():
             form.save()
-            return HttpResponse('Updated')
+            messages.success('Item successfully updated!')
+            return redirect('shop:my-shop')
     else:
         form = ProductForm(instance=item)
         return render(request, 'shop/update_item.html', {'form': form, 'item': item})
@@ -70,7 +77,8 @@ def delete_item(request, item_id=None):
         return render(request, 'shop/delete_item_no_id.html')
     item = get_object_or_404(Item, id=item_id)
     if item.seller != request.user:
-        return HttpResponse("This is not your item")
+        messages.warning('This is not your item')
+
     item_name = item.name
     item.delete()
     return render(request, 'shop/delete_item.html', {'name': item_name})
@@ -86,7 +94,8 @@ def add_item_to_shopping_cart(request, item_id=None):
     item = get_object_or_404(Item, id=item_id)
     cart, created = Cart.objects.get_or_create(user=request.user)
     cart.items.add(item)
-    return render(request, 'shop/add_item_to_shopping_cart.html', {'item':item})
+    messages.success('Item successfully added from your cart!')
+    return redirect(request, 'shop:items')
 
 @login_required(login_url='user:login')
 def remove_item_from_shopping_cart(request, item_id=None):
@@ -94,6 +103,8 @@ def remove_item_from_shopping_cart(request, item_id=None):
     cart = Cart.objects.get(user=request.user)
     if item in cart.items.all():
         cart.items.remove(item)
-        return HttpResponse("Item successfully removed from your cart")
+        messages.success('Item successfully removed from your cart!')
+        return redirect('shop:shopping-cart')
     else:
-        return render(request, 'shop/remove_item_to_shopping_cart.html', {'item': item})
+        messages.error('The item is not in your cart.')
+        return redirect(request, 'shop:shopping-cart')

@@ -10,6 +10,11 @@
     <title>{% block tab %}Tab title{% endblock %}</title>
 </head>
 <body>
+    {% if messages %}
+        {% for message in messages %}
+        {{ message }}
+        {% endfor %}
+    {% endif %}
     <header>
         <div class="title_home">
             <img id="title_logo" src="{% static 'shop/flamingo.svg' %}" width="95px" alt="image of a flamingo">
