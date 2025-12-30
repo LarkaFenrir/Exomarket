@@ -62,13 +62,13 @@ def create_item(request):
 def update_item(request, item_id=None):
     item = get_object_or_404(Item, id=item_id)
     if item.seller != request.user:
-        messages.warning('This is not your item')
+        messages.warning(request, 'This is not your item')
         return redirect('shop:my-shop')
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES, instance=item)
         if form.is_valid():
             form.save()
-            messages.success('Item successfully updated!')
+            messages.success(request, 'Item successfully updated!')
             return redirect('shop:my-shop')
     else:
         form = ProductForm(instance=item)
@@ -79,7 +79,7 @@ def delete_item(request, item_id=None):
         return render(request, 'shop/delete_item_no_id.html')
     item = get_object_or_404(Item, id=item_id)
     if item.seller != request.user:
-        messages.warning('This is not your item')
+        messages.warning(request, 'This is not your item')
 
     item_name = item.name
     item.delete()
@@ -98,7 +98,7 @@ def add_item_to_shopping_cart(request, item_id=None):
     item = get_object_or_404(Item, id=item_id)
     cart, created = Cart.objects.get_or_create(user=request.user)
     cart.items.add(item)
-    messages.success('Item successfully added from your cart!')
+    messages.success(request, 'Item successfully added from your cart!')
     return redirect(request, 'shop:items')
 
 @login_required(login_url='user:login')
@@ -107,8 +107,8 @@ def remove_item_from_shopping_cart(request, item_id=None):
     cart = Cart.objects.get(user=request.user)
     if item in cart.items.all():
         cart.items.remove(item)
-        messages.success('Item successfully removed from your cart!')
+        messages.success(request, 'Item successfully removed from your cart!')
         return redirect('shop:shopping-cart')
     else:
-        messages.error('The item is not in your cart.')
+        messages.error(request, 'The item is not in your cart.')
         return redirect(request, 'shop:shopping-cart')
